@@ -9,4 +9,4 @@ exports/
 *.pt
 *.safetensors
 *.sqlite3*
-/handover_models/grounding-dino/
+/models/grounding-dino/

@@ -13,16 +13,16 @@ from PIL import Image, JpegImagePlugin, PngImagePlugin, WebPImagePlugin
 from pydantic import ValidationError
 
 from .config import PROJECT_ROOT, settings
-from .handover_contract import (
+from .manifest_schema import (
     AnalysisMode, CompletedRun, FailedRun, ImageReference, IncidentInput,
     QueuedRun, RunResult, RunningRun,
 )
-from .handover_pipeline import ManifestPipeline
+from .manifest_pipeline import ManifestPipeline
 from .repository import CaseRepository
 
 
 logger = logging.getLogger(__name__)
-ARTIFACTS = PROJECT_ROOT / "handover_models"
+ARTIFACTS = PROJECT_ROOT / "models"
 DINO_FILES = (
     "config.json", "model.safetensors", "preprocessor_config.json", "special_tokens_map.json",
     "tokenizer.json", "tokenizer_config.json", "vocab.txt",
@@ -77,7 +77,7 @@ def save_image(upload: UploadFile, folder: Path, image_id: str, max_bytes: int) 
 def create_app(*, pipeline: ManifestPipeline | None = None, data_dir: Path | None = None) -> FastAPI:
     configured = replace(
         settings,
-        data_dir=data_dir or Path(os.getenv("HANDOVER_DATA_DIR", PROJECT_ROOT / ".damage-api")),
+        data_dir=data_dir or Path(os.getenv("DAMAGE_API_DATA_DIR", PROJECT_ROOT / ".damage-api")),
         checkpoint_path=Path(os.getenv("DAMAGE_MODEL_PATH", ARTIFACTS / "yolo" / "best.pt")),
         benchmark_dir=Path(os.getenv("DAMAGE_BENCHMARK_DIR", ARTIFACTS / "yolo")),
     )

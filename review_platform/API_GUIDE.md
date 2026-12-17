@@ -4,26 +4,26 @@ The API accepts photos for one claim, runs Grounding DINO and YOLO locally, and 
 
 ## Launch
 
-Obtain the model bundle from the project owner and place `best.pt` under `handover_models/yolo/` and the pinned Grounding DINO model and processor snapshot under `handover_models/grounding-dino/`. The repository includes the detector's per-class thresholds and the model checksums. Check the complete directory with `(cd handover_models && shasum -a 256 -c SHA256SUMS)`. The models load from disk when first used. The backend obtains `OPENAI_API_KEY` from the deployment's secret manager or process environment. Both modes use the configured `OPENAI_VISION_MODEL` for their LLM operations.
+Obtain the model bundle from the project owner and place `best.pt` under `models/yolo/` and the pinned Grounding DINO model and processor snapshot under `models/grounding-dino/`. The repository includes the detector's per-class thresholds and the model checksums. Check the complete directory with `(cd models && shasum -a 256 -c SHA256SUMS)`. The models load from disk when first used. The backend obtains `OPENAI_API_KEY` from the deployment's secret manager or process environment. Both modes use the configured `OPENAI_VISION_MODEL` for their LLM operations.
 
 Run from the bundle root with Python 3.12:
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r review_platform/requirements-handover.txt
+.venv/bin/python -m pip install -r review_platform/requirements.txt
 HF_HUB_OFFLINE=1 .venv/bin/python -m uvicorn \
-  review_platform.backend.handover_app:create_app --factory --host 127.0.0.1 --port 8000
+  review_platform.backend.api:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
 The CPU container recipe copies both models into the image from the verified local model directory. Export the backend key into the shell through the deployment's secret mechanism before running the container:
 
 ```bash
-docker build -f Dockerfile.handover -t damage-manifest-api:1.0.0 .
+docker build -f Dockerfile -t damage-manifest-api:1.0.0 .
 docker run --rm -p 127.0.0.1:8000:8000 --env OPENAI_API_KEY \
   -v damage-manifest-data:/data damage-manifest-api:1.0.0
 ```
 
-`GET /health` checks for the model artifacts and reports whether the key is configured. `GET /docs` exposes the OpenAPI contract. Deploy one API process per data directory. It stores uploads, crops, and results under `HANDOVER_DATA_DIR` (default `.damage-api`, `/data` in the container). A process restart marks interrupted runs `failed`. Keep the API on a private interface or behind engineering's authenticated gateway. Set an ingress upload limit appropriate for the request sizes below. LLM calls send image evidence, and in Checker Included mode the incident details, to OpenAI. The pipeline ends at the manifest.
+`GET /health` checks for the model artifacts and reports whether the key is configured. `GET /docs` exposes the OpenAPI contract. Deploy one API process per data directory. It stores uploads, crops, and results under `DAMAGE_API_DATA_DIR` (default `.damage-api`, `/data` in the container). A process restart marks interrupted runs `failed`. Keep the API on a private interface or behind engineering's authenticated gateway. Set an ingress upload limit appropriate for the request sizes below. LLM calls send image evidence, and in Checker Included mode the incident details, to OpenAI. The pipeline ends at the manifest.
 
 ## Submit a claim
 

@@ -15,7 +15,7 @@ from pydantic import BaseModel
 
 from .config import Settings
 from .gdino import GroundingDinoCropper
-from .handover_contract import (
+from .manifest_schema import (
     AnalysisMode, Annotations, ClaimReview, DamageManifest, DetectorEvidence,
     ImageReference, IncidentInput, ManifestPart, ReviewSummary,
 )

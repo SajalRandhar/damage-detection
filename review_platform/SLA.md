@@ -4,7 +4,7 @@
 
 ## Service scope
 
-The API accepts one claim with 1–8 photos and returns a versioned damage manifest. YOLO and Grounding DINO run locally. **Detector Only** uses one OpenAI call to annotate YOLO-detected parts when there are detections. **Checker Included** uses two OpenAI calls to review all claim photos and summarizes agreement while retaining every YOLO detection. The service boundary ends at the manifest, before auxiliary parts, Part Master, work orders, or adjudication. [API contract and deployment guide](HANDOVER.md)
+The API accepts one claim with 1–8 photos and returns a versioned damage manifest. YOLO and Grounding DINO run locally. **Detector Only** uses one OpenAI call to annotate YOLO-detected parts when there are detections. **Checker Included** uses two OpenAI calls to review all claim photos and summarizes agreement while retaining every YOLO detection. The service boundary ends at the manifest, before auxiliary parts, Part Master, work orders, or adjudication. [API contract and deployment guide](API_GUIDE.md)
 
 ## Proposed pilot service levels
 

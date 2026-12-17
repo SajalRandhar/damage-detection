@@ -10,13 +10,13 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from review_platform.backend.config import Settings
-from review_platform.backend.handover_app import create_app
-from review_platform.backend.handover_contract import DetectorEvidence, ImageReference
-from review_platform.backend.handover_pipeline import ManifestPipeline
+from review_platform.backend.api import create_app
+from review_platform.backend.manifest_schema import DetectorEvidence, ImageReference
+from review_platform.backend.manifest_pipeline import ManifestPipeline
 from review_platform.backend.schemas import Detection
 
 
-class HandoverTests(unittest.TestCase):
+class DamageApiTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -41,7 +41,7 @@ class HandoverTests(unittest.TestCase):
         with (
             patch.object(self.pipeline, "detect", return_value=evidence),
             patch.dict("os.environ", {"OPENAI_API_KEY": "test" if configured else ""}),
-            patch("review_platform.backend.handover_pipeline.OpenAI") as openai,
+            patch("review_platform.backend.manifest_pipeline.OpenAI") as openai,
         ):
             create = openai.return_value.__enter__.return_value.responses.create
             create.side_effect = [SimpleNamespace(output_text=json.dumps(item)) for item in llm_outputs]
