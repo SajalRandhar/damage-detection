@@ -1,0 +1,10 @@
+fastapi==0.141.1
+uvicorn==0.52.1
+openai==2.53.0
+python-multipart==0.0.32
+python-dotenv==1.2.2
+ultralytics==8.4.117
+transformers==5.15.0
+torch==2.13.0
+torchvision==0.28.0
+pillow==12.3.0

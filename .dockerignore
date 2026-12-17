@@ -1,0 +1,7 @@
+**
+!review_platform/
+!review_platform/backend/
+!review_platform/backend/*.py
+!review_platform/requirements-handover.txt
+!handover_models/
+!handover_models/**
